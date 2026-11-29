@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Domino Banjar - Game Kampung Kalsel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Layar Awal / Pengaturan Batas Poin -->
+    <section id="start-screen" class="screen active">
+      <div class="card-panel">
+        <h1>DOMINO BANJAR</h1>
+        <p class="subtitle">4 Pemain • Aturan Tatak, Guplah, Ratus &amp; Pasar</p>
+
+        <div class="form-group">
+          <label for="limit-select">Pilih Batas Poin Hukuman:</label>
+          <select id="limit-select">
+            <option value="250" selected>250 Poin</option>
+            <option value="500">500 Poin</option>
+            <option value="1000">1000 Poin</option>
+          </select>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary">Mulai Main</button>
+      </div>
+    </section>
+
+    <!-- Layar Utama Permainan -->
+    <section id="game-screen" class="screen">
+      <header class="top-bar">
+        <div>Batas: <strong id="hud-limit">250</strong></div>
+        <div id="hud-turn">Giliran: -</div>
+        <button id="btn-reset" class="btn btn-small">Ulang</button>
+      </header>
+
+      <!-- Papan Skor 4 Pemain -->
+      <div id="scoreboard" class="scoreboard"></div>
+
+      <!-- Area Meja TATAK -->
+      <main class="table-area">
+        <div class="table-label">MEJA TATAK (2 Ujung Aktif)</div>
+        <div id="board-ends" class="board-ends">
+          <div class="end-box">
+            <span>Kiri</span>
+            <strong id="end-left">-</strong>
+          </div>
+          <div id="center-pile" class="center-pile">Belum ada balok</div>
+          <div class="end-box">
+            <span>Kanan</span>
+            <strong id="end-right">-</strong>
+          </div>
+        </div>
+        <div id="status-banner" class="status-banner">Siap memulai ronde.</div>
+      </main>
+
+      <!-- Tombol Panggilan Khas Kampung -->
+      <section class="call-controls">
+        <div class="call-row">
+          <button id="btn-sit" class="btn btn-call">SIT!</button>
+          <button id="btn-pasar" class="btn btn-call">PASAR!</button>
+          <button id="btn-guplah" class="btn btn-call">GUPLAH!</button>
+        </div>
+        <div class="call-row">
+          <button id="btn-ratus" class="btn btn-call">RATUS!</button>
+          <button id="btn-duaratus" class="btn btn-call">DUARATUS AM NAH!</button>
+          <button id="btn-pass" class="btn btn-secondary">Lewat</button>
+        </div>
+        <div id="guplah-picker" class="guplah-picker hidden">
+          <span>Pilih seri angka GUPLAH:</span>
+          <div id="guplah-digits" class="digit-buttons"></div>
+        </div>
+      </section>
+
+      <!-- Kartu di Tangan Pemain (Index 0) -->
+      <section class="hand-section">
+        <div class="hand-header">
+          <span>Balok Pian (Kamu)</span>
+          <span id="hand-count">7 balok</span>
+        </div>
+        <div id="player-hand" class="hand-container"></div>
+      </section>
+    </section>
+
+    <!-- Modal Hasil Ronde / Hukuman Akhir -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <h2 id="modal-title">Hasil Ronde</h2>
+        <p id="modal-message"></p>
+        <div id="modal-scores" class="modal-scores"></div>
+        <button id="btn-next" class="btn btn-primary">Ronde Berikutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
